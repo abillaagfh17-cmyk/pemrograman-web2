@@ -34,3 +34,23 @@ Kredensial login demo: username `admin`, password `admin123`. SSO belum dikonfig
 - `pages/`: dashboard, data master, form, laporan, sirkulasi, dan pengaturan.
 
 Data demo disimpan di `localStorage` browser dan tidak dikirim ke server.
+
+## Database dan deployment Vercel
+
+Proyek menyediakan endpoint baca aset Vercel Functions dan menggunakan Neon
+Postgres. Endpoint ini hanya menerima `GET`; penambahan/perubahan aset dari
+antarmuka demo tetap tersimpan di browser.
+
+1. Buat database PostgreSQL di Neon.
+2. Jalankan `database/schema.sql`, lalu `database/seed.sql` di SQL Editor Neon.
+   Seed berisi 18 data aset dummy (maksimal 30).
+3. Atur `DATABASE_URL` di **Vercel Project → Settings → Environment Variables**
+   memakai connection string Neon, lalu aktifkan untuk environment deployment
+   yang diperlukan.
+4. Deploy folder `stitch_asset_management_information_system` sebagai **Root
+   Directory** proyek Vercel. Vercel akan menyediakan endpoint
+   `/api/assets`; halaman aset membaca database saat dibuka.
+
+Jika `DATABASE_URL` belum diatur atau tabel belum tersedia, halaman tetap dapat
+dibuka menggunakan data lokal demo. Perubahan data lokal tidak ditulis kembali
+ke database.

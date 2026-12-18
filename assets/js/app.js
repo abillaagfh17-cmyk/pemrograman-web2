@@ -594,14 +594,40 @@
     });
   }
 
-  installResponsiveShell();
-  bindNavigation();
-  bindLogin();
-  bindMaster();
-  bindForm();
-  bindDashboard();
-  bindReports();
-  bindLoans();
-  bindBorrowerPage();
-  bindSettings();
+  async function initializeAssetsFromDatabase() {
+    const needsAssets = document.getElementById('assetTable')
+      || document.getElementById('nama-aset-input')
+      || document.getElementById('requestAsset');
+    if (!needsAssets) return;
+
+    try {
+      const endpoint = new URL(`${siteBase}api/assets`, location.origin);
+      const response = await fetch(endpoint);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const assets = await response.json();
+      if (!Array.isArray(assets) || assets.length === 0) {
+        throw new Error('Database belum berisi data aset.');
+      }
+      write(keys.assets, assets);
+    } catch (error) {
+      console.error('Database tidak dapat dimuat; menggunakan data lokal:', error);
+      toast('Database belum tersedia. Data lokal di browser digunakan.');
+    }
+  }
+
+  async function start() {
+    await initializeAssetsFromDatabase();
+    installResponsiveShell();
+    bindNavigation();
+    bindLogin();
+    bindMaster();
+    bindForm();
+    bindDashboard();
+    bindReports();
+    bindLoans();
+    bindBorrowerPage();
+    bindSettings();
+  }
+
+  start();
 })();
