@@ -571,6 +571,7 @@
         toast(`Dashboard disinkronkan: ${assets.length} aset dari database.`);
       } catch (error) {
         assetSyncError = true;
+        renderDashboardAssets();
         console.error('Gagal menyinkronkan dashboard dengan database:', error);
         toast('Sinkronisasi gagal. Data dashboard belum diperbarui.');
       } finally {
