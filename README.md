@@ -49,7 +49,8 @@ antarmuka demo tetap tersimpan di browser.
    yang diperlukan.
 4. Deploy folder `stitch_asset_management_information_system` sebagai **Root
    Directory** proyek Vercel. Vercel akan menyediakan endpoint
-   `/api/assets`; halaman aset membaca database saat dibuka.
+   `/api/assets`; dashboard dan halaman aset membaca database saat dibuka.
+   Tombol sinkronisasi pada dashboard mengambil data terbaru dari database.
 
 Jika `DATABASE_URL` belum diatur atau tabel belum tersedia, halaman tetap dapat
 dibuka menggunakan data lokal demo. Perubahan data lokal tidak ditulis kembali
