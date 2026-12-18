@@ -35,7 +35,7 @@
 </div>
 </div>
 <!-- KPI Metric Cards Grid (4 Cards) -->
-<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md" id="dashboardAssetSummary">
 <!-- Metric 1: Total Aset -->
 <div class="relative overflow-hidden bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between group hover:shadow-md transition-shadow">
 <div class="absolute -right-4 -bottom-4 w-24 h-24 bg-primary/5 rounded-full pointer-events-none group-hover:scale-125 transition-transform"></div>
@@ -47,10 +47,10 @@
 </div>
 <div class="my-space-sm">
 <div class="flex items-baseline gap-space-xs">
-<span class="font-display-kpi text-display-kpi text-on-surface font-bold tracking-tight">2.845</span>
+<span class="font-display-kpi text-display-kpi text-on-surface font-bold tracking-tight" id="dashboard-total-assets">2.845</span>
 <span class="font-label-default text-label-default text-on-surface-variant">Unit</span>
 </div>
-<p class="font-body-compact text-body-compact text-on-surface-variant mt-1">Valuasi: <span class="font-semibold text-on-surface">Rp 4,82 Miliar</span></p>
+<p class="font-body-compact text-body-compact text-on-surface-variant mt-1">Valuasi: <span class="font-semibold text-on-surface" id="dashboard-total-valuation">Rp 4,82 Miliar</span></p>
 </div>
 <div class="flex items-center gap-space-xs pt-space-xs">
 <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-surface-container text-primary font-badge-status text-badge-status">
@@ -70,16 +70,16 @@
 </div>
 <div class="my-space-sm">
 <div class="flex items-baseline gap-space-xs">
-<span class="font-display-kpi text-display-kpi text-on-surface font-bold tracking-tight">2.410</span>
+<span class="font-display-kpi text-display-kpi text-on-surface font-bold tracking-tight" id="dashboard-good-assets">2.410</span>
 <span class="font-label-default text-label-default text-on-surface-variant">Unit</span>
 </div>
 <div class="w-full bg-surface-container rounded-full h-1.5 mt-2 overflow-hidden">
-<div class="bg-primary h-1.5 rounded-full" style="width: 84.7%"></div>
+<div class="bg-primary h-1.5 rounded-full" id="dashboard-good-bar" style="width: 84.7%"></div>
 </div>
 </div>
 <div class="flex items-center gap-space-xs pt-space-xs">
 <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-surface-container-highest text-tertiary font-badge-status text-badge-status">
-<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>84.7% Rasio Siap Pakai
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span><span id="dashboard-good-ratio">84.7% Rasio Siap Pakai</span>
         </span>
 </div>
 </div>
@@ -94,14 +94,14 @@
 </div>
 <div class="my-space-sm">
 <div class="flex items-baseline gap-space-xs">
-<span class="font-display-kpi text-display-kpi text-on-surface font-bold tracking-tight">342</span>
+<span class="font-display-kpi text-display-kpi text-on-surface font-bold tracking-tight" id="dashboard-repair-assets">342</span>
 <span class="font-label-default text-label-default text-on-surface-variant">Unit</span>
 </div>
-<p class="font-body-compact text-body-compact text-on-surface-variant mt-1">12 unit dalam tiket darurat</p>
+<p class="font-body-compact text-body-compact text-on-surface-variant mt-1"><span id="dashboard-repair-note">12 unit dalam tiket darurat</span></p>
 </div>
 <div class="flex items-center gap-space-xs pt-space-xs">
 <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-badge-status text-badge-status">
-<span class="w-1.5 h-1.5 rounded-full bg-on-secondary-fixed-variant"></span>12.0% Penanganan
+<span class="w-1.5 h-1.5 rounded-full bg-on-secondary-fixed-variant"></span><span id="dashboard-repair-ratio">12.0% Penanganan</span>
         </span>
 </div>
 </div>
@@ -116,14 +116,14 @@
 </div>
 <div class="my-space-sm">
 <div class="flex items-baseline gap-space-xs">
-<span class="font-display-kpi text-display-kpi text-error font-bold tracking-tight">93</span>
+<span class="font-display-kpi text-display-kpi text-error font-bold tracking-tight" id="dashboard-discard-assets">93</span>
 <span class="font-label-default text-label-default text-on-surface-variant">Unit</span>
 </div>
 <p class="font-body-compact text-body-compact text-on-surface-variant mt-1">Siap usul lelang/pemusnahan</p>
 </div>
 <div class="flex items-center gap-space-xs pt-space-xs">
 <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-error-container text-on-error-container font-badge-status text-badge-status">
-<span class="w-1.5 h-1.5 rounded-full bg-error"></span>3.3% Usulan Hapus
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span><span id="dashboard-discard-ratio">3.3% Usulan Hapus</span>
         </span>
 </div>
 </div>
@@ -144,7 +144,7 @@
 </div>
 </div>
 <!-- Visual Bar Chart Representation -->
-<div class="flex flex-col gap-space-md my-space-sm">
+<div class="flex flex-col gap-space-md my-space-sm" data-dashboard-category-chart>
 <!-- Item 1: Elektronik & IT Lab -->
 <div class="flex flex-col gap-1">
 <div class="flex items-center justify-between text-body-compact font-body-compact">
@@ -254,7 +254,7 @@
 <div class="flex items-center justify-between pb-space-sm">
 <div class="flex flex-col">
 <h2 class="font-headline-md text-headline-md text-on-surface">Status Utilisasi Aset</h2>
-<p class="font-body-compact text-body-compact text-on-surface-variant">Alokasi operasional real-time 2.845 unit</p>
+<p class="font-body-compact text-body-compact text-on-surface-variant" id="dashboard-status-total">Alokasi operasional real-time 2.845 unit</p>
 </div>
 <span class="p-1 rounded-full bg-surface-container text-outline hover:text-on-surface cursor-pointer" title="Informasi Metrik">
 <span class="material-symbols-outlined text-[18px]">info</span>
@@ -267,14 +267,15 @@
 <!-- Background Circle -->
 <circle class="text-surface-container-low" cx="50" cy="50" fill="transparent" r="38" stroke="currentColor" stroke-width="14"></circle>
 <!-- Segment 1: Tersedia (78%) -> Circumference = ~238.76, 78% = ~186.2 -->
-<circle class="text-primary transition-all duration-700" cx="50" cy="50" fill="transparent" r="38" stroke="currentColor" stroke-dasharray="186.2 238.76" stroke-dashoffset="0" stroke-width="14"></circle>
+<circle class="text-primary transition-all duration-700" cx="50" cy="50" fill="transparent" r="38" stroke="currentColor" stroke-dasharray="186.2 238.76" stroke-dashoffset="0" stroke-width="14" data-dashboard-status-segment="Tersedia"></circle>
 <!-- Segment 2: Dipinjam (14%) -> 14% = ~33.4 -->
-<circle class="text-tertiary-container transition-all duration-700" cx="50" cy="50" fill="transparent" r="38" stroke="currentColor" stroke-dasharray="33.4 238.76" stroke-dashoffset="-186.2" stroke-width="14"></circle>
+<circle class="text-tertiary-container transition-all duration-700" cx="50" cy="50" fill="transparent" r="38" stroke="currentColor" stroke-dasharray="33.4 238.76" stroke-dashoffset="-186.2" stroke-width="14" data-dashboard-status-segment="Dipinjam"></circle>
 <!-- Segment 3: Dalam Servis (8%) -> 8% = ~19.1 -->
-<circle class="text-secondary-fixed-dim transition-all duration-700" cx="50" cy="50" fill="transparent" r="38" stroke="currentColor" stroke-dasharray="19.1 238.76" stroke-dashoffset="-219.6" stroke-width="14"></circle>
+<circle class="text-secondary-fixed-dim transition-all duration-700" cx="50" cy="50" fill="transparent" r="38" stroke="currentColor" stroke-dasharray="19.1 238.76" stroke-dashoffset="-219.6" stroke-width="14" data-dashboard-status-segment="Perbaikan"></circle>
+<circle class="text-error transition-all duration-700" cx="50" cy="50" fill="transparent" r="38" stroke="currentColor" stroke-dasharray="0 238.76" stroke-dashoffset="0" stroke-width="14" data-dashboard-status-segment="Afkir"></circle>
 </svg>
 <div class="absolute flex flex-col items-center justify-center text-center">
-<span class="font-headline-lg text-headline-lg font-bold text-on-surface leading-none">78%</span>
+<span class="font-headline-lg text-headline-lg font-bold text-on-surface leading-none" id="dashboard-standby-percent">78%</span>
 <span class="font-label-compact text-label-compact text-outline">Standby</span>
 </div>
 </div>
@@ -285,21 +286,28 @@
 <span class="w-3 h-3 rounded bg-primary"></span>
 <span class="font-label-default text-label-default text-on-surface font-medium">Tersedia di Ruang</span>
 </div>
-<span class="font-code-mono text-code-mono font-bold text-on-surface">2.219 (78%)</span>
+<span class="font-code-mono text-code-mono font-bold text-on-surface" data-dashboard-status-count="Tersedia">2.219 (78%)</span>
 </div>
 <div class="flex items-center justify-between sm:justify-start gap-space-md p-space-xs rounded-lg hover:bg-surface-container-low transition-colors">
 <div class="flex items-center gap-2">
 <span class="w-3 h-3 rounded bg-tertiary-container"></span>
 <span class="font-label-default text-label-default text-on-surface font-medium">Sedang Dipinjam</span>
 </div>
-<span class="font-code-mono text-code-mono font-bold text-on-surface">398 (14%)</span>
+<span class="font-code-mono text-code-mono font-bold text-on-surface" data-dashboard-status-count="Dipinjam">398 (14%)</span>
 </div>
 <div class="flex items-center justify-between sm:justify-start gap-space-md p-space-xs rounded-lg hover:bg-surface-container-low transition-colors">
 <div class="flex items-center gap-2">
 <span class="w-3 h-3 rounded bg-secondary-fixed-dim"></span>
 <span class="font-label-default text-label-default text-on-surface font-medium">Dalam Servis/Lab</span>
 </div>
-<span class="font-code-mono text-code-mono font-bold text-on-surface">228 (8%)</span>
+<span class="font-code-mono text-code-mono font-bold text-on-surface" data-dashboard-status-count="Perbaikan">228 (8%)</span>
+</div>
+<div class="flex items-center justify-between sm:justify-start gap-space-md p-space-xs rounded-lg hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded bg-error"></span>
+<span class="font-label-default text-label-default text-on-surface font-medium">Afkir</span>
+</div>
+<span class="font-code-mono text-code-mono font-bold text-on-surface" data-dashboard-status-count="Afkir">0 (0%)</span>
 </div>
 </div>
 </div>

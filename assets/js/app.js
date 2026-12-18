@@ -360,11 +360,126 @@
   }
 
   function bindDashboard() {
+    const dashboard = document.getElementById('dashboardAssetSummary');
+    function renderDashboardAssets() {
+      if (!dashboard) return;
+
+      const assets = getAssets();
+      const total = assets.length;
+      const percentage = (value, denominator) => denominator ? value / denominator * 100 : 0;
+      const formatCount = value => new Intl.NumberFormat('id-ID').format(value);
+      const formatPercent = value => `${new Intl.NumberFormat('id-ID', { maximumFractionDigits: 1 }).format(value)}%`;
+      const setText = (id, value) => {
+        const element = document.getElementById(id);
+        if (element) element.textContent = value;
+      };
+      const countCondition = condition => assets.filter(asset => asset.condition === condition).length;
+      const countStatus = status => assets.filter(asset => asset.status === status).length;
+      const good = countCondition('Baik');
+      const repair = assets.filter(asset => asset.condition === 'Rusak Ringan' || asset.status === 'Perbaikan').length;
+      const discard = assets.filter(asset => asset.condition === 'Rusak Berat' || asset.status === 'Afkir').length;
+      const goodPercent = percentage(good, total);
+      const repairPercent = percentage(repair, total);
+      const discardPercent = percentage(discard, total);
+      const valuation = assets.reduce((sum, asset) => sum + (Number(asset.value) || 0), 0);
+
+      setText('dashboard-total-assets', formatCount(total));
+      setText('dashboard-total-valuation', money(valuation));
+      setText('dashboard-good-assets', formatCount(good));
+      setText('dashboard-good-ratio', `${formatPercent(goodPercent)} Rasio Siap Pakai`);
+      setText('dashboard-repair-assets', formatCount(repair));
+      setText('dashboard-repair-note', `${formatCount(repair)} aset perlu servis atau perbaikan`);
+      setText('dashboard-repair-ratio', `${formatPercent(repairPercent)} dari total aset`);
+      setText('dashboard-discard-assets', formatCount(discard));
+      setText('dashboard-discard-ratio', `${formatPercent(discardPercent)} dari total aset`);
+
+      const goodBar = document.getElementById('dashboard-good-bar');
+      if (goodBar) goodBar.style.width = `${goodPercent}%`;
+
+      const categoryChart = document.querySelector('[data-dashboard-category-chart]');
+      if (categoryChart) {
+        const categoryIcons = {
+          'Elektronik & IT': ['laptop_mac', 'text-primary'],
+          'Meubelair & Perabot': ['chair', 'text-tertiary'],
+          'Mesin & Lab Terpadu': ['biotech', 'text-tertiary-container'],
+          'Kendaraan Dinas': ['directions_bus', 'text-outline']
+        };
+        const groups = new Map();
+        assets.forEach(asset => {
+          const category = String(asset.category || 'Lainnya');
+          if (!groups.has(category)) groups.set(category, { total: 0, good: 0, repair: 0, discard: 0 });
+          const group = groups.get(category);
+          group.total += 1;
+          if (asset.condition === 'Baik') group.good += 1;
+          if (asset.condition === 'Rusak Ringan') group.repair += 1;
+          if (asset.condition === 'Rusak Berat') group.discard += 1;
+        });
+        categoryChart.innerHTML = [...groups.entries()]
+          .sort((left, right) => right[1].total - left[1].total)
+          .map(([category, group]) => {
+            const [icon, color] = categoryIcons[category] || ['inventory_2', 'text-primary'];
+            const goodWidth = percentage(group.good, group.total);
+            const repairWidth = percentage(group.repair, group.total);
+            const discardWidth = percentage(group.discard, group.total);
+            return `<div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between text-body-compact font-body-compact">
+                <span class="font-semibold text-on-surface flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px] ${color}">${icon}</span>
+                  ${escapeHtml(category)}
+                </span>
+                <span class="font-code-mono text-code-mono font-medium text-on-surface">${formatCount(group.total)} Unit <span class="text-outline font-normal">(${formatPercent(percentage(group.total, total))})</span></span>
+              </div>
+              <div class="w-full bg-surface-container-low h-3 rounded-full flex overflow-hidden">
+                <div class="bg-primary h-full" style="width: ${goodWidth}%" title="Baik: ${formatCount(group.good)} unit"></div>
+                <div class="bg-secondary h-full" style="width: ${repairWidth}%" title="Rusak Ringan: ${formatCount(group.repair)} unit"></div>
+                <div class="bg-error h-full" style="width: ${discardWidth}%" title="Rusak Berat: ${formatCount(group.discard)} unit"></div>
+              </div>
+              <div class="flex items-center justify-between font-label-compact text-label-compact text-outline-variant">
+                <span>Baik: ${formatCount(group.good)}</span>
+                <span>Servis: ${formatCount(group.repair)}</span>
+                <span>Rusak Berat: ${formatCount(group.discard)}</span>
+              </div>
+            </div>`;
+          }).join('');
+      }
+
+      const statuses = ['Tersedia', 'Dipinjam', 'Perbaikan', 'Afkir'];
+      const circumference = 2 * Math.PI * 38;
+      let offset = 0;
+      statuses.forEach(status => {
+        const count = countStatus(status);
+        const arc = circumference * percentage(count, total) / 100;
+        const segment = document.querySelector(`[data-dashboard-status-segment="${status}"]`);
+        if (segment) {
+          segment.setAttribute('stroke-dasharray', `${arc.toFixed(2)} ${circumference.toFixed(2)}`);
+          segment.setAttribute('stroke-dashoffset', `${-offset.toFixed(2)}`);
+        }
+        const countElement = document.querySelector(`[data-dashboard-status-count="${status}"]`);
+        if (countElement) countElement.textContent = `${formatCount(count)} (${formatPercent(percentage(count, total))})`;
+        offset += arc;
+      });
+      setText('dashboard-standby-percent', formatPercent(percentage(countStatus('Tersedia'), total)));
+      setText('dashboard-status-total', `Alokasi operasional real-time ${formatCount(total)} unit`);
+    }
+
+    if (dashboard) renderDashboardAssets();
     const sync = document.getElementById('btn-sync-telemetry');
-    sync?.addEventListener('click', () => {
+    sync?.addEventListener('click', async () => {
       const icon = sync.querySelector('.material-symbols-outlined');
+      sync.disabled = true;
       icon?.classList.add('animate-spin');
-      setTimeout(() => { icon?.classList.remove('animate-spin'); toast('Data lokal berhasil disinkronkan.'); }, 700);
+      try {
+        const assets = await fetchDatabaseAssets();
+        setAssets(assets);
+        renderDashboardAssets();
+        toast(`Dashboard disinkronkan: ${assets.length} aset dari database.`);
+      } catch (error) {
+        console.error('Gagal menyinkronkan dashboard dengan database:', error);
+        toast('Sinkronisasi gagal. Data dashboard belum diperbarui.');
+      } finally {
+        sync.disabled = false;
+        icon?.classList.remove('animate-spin');
+      }
     });
     const notificationButton = document.querySelector('button[aria-label="Notifikasi Pemeliharaan"]');
     if (notificationButton) {
@@ -594,21 +709,26 @@
     });
   }
 
+  async function fetchDatabaseAssets() {
+    const endpoint = new URL(`${siteBase}api/assets`, location.origin);
+    const response = await fetch(endpoint);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const assets = await response.json();
+    if (!Array.isArray(assets) || assets.length === 0) {
+      throw new Error('Database belum berisi data aset.');
+    }
+    return assets;
+  }
+
   async function initializeAssetsFromDatabase() {
     const needsAssets = document.getElementById('assetTable')
       || document.getElementById('nama-aset-input')
-      || document.getElementById('requestAsset');
+      || document.getElementById('requestAsset')
+      || document.getElementById('dashboardAssetSummary');
     if (!needsAssets) return;
 
     try {
-      const endpoint = new URL(`${siteBase}api/assets`, location.origin);
-      const response = await fetch(endpoint);
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const assets = await response.json();
-      if (!Array.isArray(assets) || assets.length === 0) {
-        throw new Error('Database belum berisi data aset.');
-      }
-      write(keys.assets, assets);
+      write(keys.assets, await fetchDatabaseAssets());
     } catch (error) {
       console.error('Database tidak dapat dimuat; menggunakan data lokal:', error);
       toast('Database belum tersedia. Data lokal di browser digunakan.');
