@@ -8,12 +8,12 @@
 <div class="flex items-center gap-space-xs mb-space-xxs">
 <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-compact text-label-compact">
 <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
-          Live Audited: TA 2024/2025
+          <span id="dashboard-sync-status">Menghubungkan ke database...</span>
         </span>
 <span class="font-code-mono text-code-mono text-outline">v4.2-STABLE</span>
 </div>
 <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Dashboard Eksekutif &amp; Monitoring Sarpras</h1>
-<p class="font-body-default text-body-default text-on-surface-variant">Ringkasan inventaris aset kampus, monitoring kondisi fisik, dan jadwal pemeliharaan berkala secara real-time.</p>
+<p class="font-body-default text-body-default text-on-surface-variant">Ringkasan jumlah, kondisi, kategori, dan status berdasarkan data aset.</p>
 </div>
 <div class="flex items-center flex-wrap gap-space-sm">
 <div class="flex items-center bg-surface-container-low px-space-sm py-1.5 rounded-lg shadow-sm">
@@ -35,7 +35,7 @@
 </div>
 </div>
 <!-- KPI Metric Cards Grid (4 Cards) -->
-<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md" id="dashboardAssetSummary">
 <!-- Metric 1: Total Aset -->
 <div class="relative overflow-hidden bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between group hover:shadow-md transition-shadow">
 <div class="absolute -right-4 -bottom-4 w-24 h-24 bg-primary/5 rounded-full pointer-events-none group-hover:scale-125 transition-transform"></div>
@@ -47,16 +47,13 @@
 </div>
 <div class="my-space-sm">
 <div class="flex items-baseline gap-space-xs">
-<span class="font-display-kpi text-display-kpi text-on-surface font-bold tracking-tight">2.845</span>
+<span class="font-display-kpi text-display-kpi text-on-surface font-bold tracking-tight" id="dashboard-total-assets">--</span>
 <span class="font-label-default text-label-default text-on-surface-variant">Unit</span>
 </div>
-<p class="font-body-compact text-body-compact text-on-surface-variant mt-1">Valuasi: <span class="font-semibold text-on-surface">Rp 4,82 Miliar</span></p>
+<p class="font-body-compact text-body-compact text-on-surface-variant mt-1">Valuasi: <span class="font-semibold text-on-surface" id="dashboard-total-valuation">Memuat...</span></p>
 </div>
 <div class="flex items-center gap-space-xs pt-space-xs">
-<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-surface-container text-primary font-badge-status text-badge-status">
-<span class="material-symbols-outlined text-[12px]">trending_up</span>+12.4%
-        </span>
-<span class="font-label-compact text-label-compact text-outline">vs periode lalu</span>
+<span class="font-label-compact text-label-compact text-outline">Dihitung dari seluruh aset di database</span>
 </div>
 </div>
 <!-- Metric 2: Kondisi Prima -->
@@ -70,16 +67,16 @@
 </div>
 <div class="my-space-sm">
 <div class="flex items-baseline gap-space-xs">
-<span class="font-display-kpi text-display-kpi text-on-surface font-bold tracking-tight">2.410</span>
+<span class="font-display-kpi text-display-kpi text-on-surface font-bold tracking-tight" id="dashboard-good-assets">--</span>
 <span class="font-label-default text-label-default text-on-surface-variant">Unit</span>
 </div>
 <div class="w-full bg-surface-container rounded-full h-1.5 mt-2 overflow-hidden">
-<div class="bg-primary h-1.5 rounded-full" style="width: 84.7%"></div>
+<div class="bg-primary h-1.5 rounded-full" id="dashboard-good-bar" style="width: 0%"></div>
 </div>
 </div>
 <div class="flex items-center gap-space-xs pt-space-xs">
 <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-surface-container-highest text-tertiary font-badge-status text-badge-status">
-<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>84.7% Rasio Siap Pakai
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span><span id="dashboard-good-ratio">Memuat rasio kondisi baik...</span>
         </span>
 </div>
 </div>
@@ -94,14 +91,14 @@
 </div>
 <div class="my-space-sm">
 <div class="flex items-baseline gap-space-xs">
-<span class="font-display-kpi text-display-kpi text-on-surface font-bold tracking-tight">342</span>
+<span class="font-display-kpi text-display-kpi text-on-surface font-bold tracking-tight" id="dashboard-repair-assets">--</span>
 <span class="font-label-default text-label-default text-on-surface-variant">Unit</span>
 </div>
-<p class="font-body-compact text-body-compact text-on-surface-variant mt-1">12 unit dalam tiket darurat</p>
+<p class="font-body-compact text-body-compact text-on-surface-variant mt-1"><span id="dashboard-repair-note">Memuat kondisi aset...</span></p>
 </div>
 <div class="flex items-center gap-space-xs pt-space-xs">
 <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-badge-status text-badge-status">
-<span class="w-1.5 h-1.5 rounded-full bg-on-secondary-fixed-variant"></span>12.0% Penanganan
+<span class="w-1.5 h-1.5 rounded-full bg-on-secondary-fixed-variant"></span><span id="dashboard-repair-ratio">Memuat rasio...</span>
         </span>
 </div>
 </div>
@@ -116,14 +113,14 @@
 </div>
 <div class="my-space-sm">
 <div class="flex items-baseline gap-space-xs">
-<span class="font-display-kpi text-display-kpi text-error font-bold tracking-tight">93</span>
+<span class="font-display-kpi text-display-kpi text-error font-bold tracking-tight" id="dashboard-discard-assets">--</span>
 <span class="font-label-default text-label-default text-on-surface-variant">Unit</span>
 </div>
-<p class="font-body-compact text-body-compact text-on-surface-variant mt-1">Siap usul lelang/pemusnahan</p>
+<p class="font-body-compact text-body-compact text-on-surface-variant mt-1">Rusak berat atau berstatus afkir</p>
 </div>
 <div class="flex items-center gap-space-xs pt-space-xs">
 <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-error-container text-on-error-container font-badge-status text-badge-status">
-<span class="w-1.5 h-1.5 rounded-full bg-error"></span>3.3% Usulan Hapus
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span><span id="dashboard-discard-ratio">Memuat rasio...</span>
         </span>
 </div>
 </div>
@@ -135,96 +132,16 @@
 <div>
 <div class="flex items-center justify-between pb-space-md">
 <div class="flex flex-col">
-<h2 class="font-headline-md text-headline-md text-on-surface">Distribusi Kategori Sarpras &amp; Tren Kondisi</h2>
-<p class="font-body-compact text-body-compact text-on-surface-variant">Komparasi unit aset aktif dan alokasi pemeliharaan berdasarkan kelompok barang</p>
+<h2 class="font-headline-md text-headline-md text-on-surface">Distribusi Kategori &amp; Kondisi Aset</h2>
+<p class="font-body-compact text-body-compact text-on-surface-variant">Jumlah aset dan kondisinya menurut kategori dari database.</p>
 </div>
 <div class="flex items-center gap-space-xs bg-surface-container-low p-1 rounded-lg">
-<button class="px-2 py-1 text-label-compact font-label-compact rounded bg-surface-container-lowest shadow-sm text-primary" type="button">Unit</button>
-<button class="px-2 py-1 text-label-compact font-label-compact rounded text-on-surface-variant hover:text-on-surface" type="button">Valuasi</button>
+<span class="px-2 py-1 text-label-compact font-label-compact rounded bg-surface-container-lowest shadow-sm text-primary">Unit</span>
 </div>
 </div>
 <!-- Visual Bar Chart Representation -->
-<div class="flex flex-col gap-space-md my-space-sm">
-<!-- Item 1: Elektronik & IT Lab -->
-<div class="flex flex-col gap-1">
-<div class="flex items-center justify-between text-body-compact font-body-compact">
-<span class="font-semibold text-on-surface flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[16px] text-primary">laptop_mac</span>
-                Elektronik &amp; IT Lab
-              </span>
-<span class="font-code-mono text-code-mono font-medium text-on-surface">980 Unit <span class="text-outline font-normal">(34.4%)</span></span>
-</div>
-<div class="w-full bg-surface-container-low h-3 rounded-full flex overflow-hidden">
-<div class="bg-primary h-full" style="width: 82%" title="Baik: 804 unit"></div>
-<div class="bg-secondary h-full" style="width: 14%" title="Rusak Ringan: 137 unit"></div>
-<div class="bg-error h-full" style="width: 4%" title="Rusak Berat: 39 unit"></div>
-</div>
-<div class="flex items-center justify-between font-label-compact text-label-compact text-outline-variant">
-<span>Baik: 804</span>
-<span>Servis: 137</span>
-<span>Rusak Berat: 39</span>
-</div>
-</div>
-<!-- Item 2: Meubelair & Perabot -->
-<div class="flex flex-col gap-1">
-<div class="flex items-center justify-between text-body-compact font-body-compact">
-<span class="font-semibold text-on-surface flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[16px] text-tertiary">chair</span>
-                Meubelair &amp; Perabot Kelas
-              </span>
-<span class="font-code-mono text-code-mono font-medium text-on-surface">1.120 Unit <span class="text-outline font-normal">(39.4%)</span></span>
-</div>
-<div class="w-full bg-surface-container-low h-3 rounded-full flex overflow-hidden">
-<div class="bg-primary h-full" style="width: 90%" title="Baik: 1008 unit"></div>
-<div class="bg-secondary h-full" style="width: 8%" title="Rusak Ringan: 90 unit"></div>
-<div class="bg-error h-full" style="width: 2%" title="Rusak Berat: 22 unit"></div>
-</div>
-<div class="flex items-center justify-between font-label-compact text-label-compact text-outline-variant">
-<span>Baik: 1.008</span>
-<span>Servis: 90</span>
-<span>Rusak Berat: 22</span>
-</div>
-</div>
-<!-- Item 3: Alat Praktikum & Lab Khusus -->
-<div class="flex flex-col gap-1">
-<div class="flex items-center justify-between text-body-compact font-body-compact">
-<span class="font-semibold text-on-surface flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[16px] text-tertiary-container">biotech</span>
-                Alat Praktikum &amp; Lab Khusus
-              </span>
-<span class="font-code-mono text-code-mono font-medium text-on-surface">700 Unit <span class="text-outline font-normal">(24.6%)</span></span>
-</div>
-<div class="w-full bg-surface-container-low h-3 rounded-full flex overflow-hidden">
-<div class="bg-primary h-full" style="width: 78%" title="Baik: 546 unit"></div>
-<div class="bg-secondary h-full" style="width: 17%" title="Rusak Ringan: 119 unit"></div>
-<div class="bg-error h-full" style="width: 5%" title="Rusak Berat: 35 unit"></div>
-</div>
-<div class="flex items-center justify-between font-label-compact text-label-compact text-outline-variant">
-<span>Baik: 546</span>
-<span>Servis: 119</span>
-<span>Rusak Berat: 35</span>
-</div>
-</div>
-<!-- Item 4: Kendaraan Operasional Kampus -->
-<div class="flex flex-col gap-1">
-<div class="flex items-center justify-between text-body-compact font-body-compact">
-<span class="font-semibold text-on-surface flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[16px] text-outline">directions_bus</span>
-                Kendaraan Operasional
-              </span>
-<span class="font-code-mono text-code-mono font-medium text-on-surface">45 Unit <span class="text-outline font-normal">(1.6%)</span></span>
-</div>
-<div class="w-full bg-surface-container-low h-3 rounded-full flex overflow-hidden">
-<div class="bg-primary h-full" style="width: 88%" title="Baik: 40 unit"></div>
-<div class="bg-secondary h-full" style="width: 8%" title="Rusak Ringan: 4 unit"></div>
-<div class="bg-error h-full" style="width: 4%" title="Rusak Berat: 1 unit"></div>
-</div>
-<div class="flex items-center justify-between font-label-compact text-label-compact text-outline-variant">
-<span>Baik: 40</span>
-<span>Servis: 4</span>
-<span>Rusak Berat: 1</span>
-</div>
-</div>
+<div class="flex flex-col gap-space-md my-space-sm" data-dashboard-category-chart>
+<p class="font-body-compact text-body-compact text-on-surface-variant">Memuat distribusi kategori dari database...</p>
 </div>
 </div>
 <!-- Footer Chart Legend -->
@@ -253,8 +170,8 @@
 <div>
 <div class="flex items-center justify-between pb-space-sm">
 <div class="flex flex-col">
-<h2 class="font-headline-md text-headline-md text-on-surface">Status Utilisasi Aset</h2>
-<p class="font-body-compact text-body-compact text-on-surface-variant">Alokasi operasional real-time 2.845 unit</p>
+<h2 class="font-headline-md text-headline-md text-on-surface">Distribusi Status Aset</h2>
+<p class="font-body-compact text-body-compact text-on-surface-variant" id="dashboard-status-total">Memuat status dari database...</p>
 </div>
 <span class="p-1 rounded-full bg-surface-container text-outline hover:text-on-surface cursor-pointer" title="Informasi Metrik">
 <span class="material-symbols-outlined text-[18px]">info</span>
@@ -267,14 +184,15 @@
 <!-- Background Circle -->
 <circle class="text-surface-container-low" cx="50" cy="50" fill="transparent" r="38" stroke="currentColor" stroke-width="14"></circle>
 <!-- Segment 1: Tersedia (78%) -> Circumference = ~238.76, 78% = ~186.2 -->
-<circle class="text-primary transition-all duration-700" cx="50" cy="50" fill="transparent" r="38" stroke="currentColor" stroke-dasharray="186.2 238.76" stroke-dashoffset="0" stroke-width="14"></circle>
+<circle class="text-primary transition-all duration-700" cx="50" cy="50" fill="transparent" r="38" stroke="currentColor" stroke-dasharray="0 238.76" stroke-dashoffset="0" stroke-width="14" data-dashboard-status-segment="Tersedia"></circle>
 <!-- Segment 2: Dipinjam (14%) -> 14% = ~33.4 -->
-<circle class="text-tertiary-container transition-all duration-700" cx="50" cy="50" fill="transparent" r="38" stroke="currentColor" stroke-dasharray="33.4 238.76" stroke-dashoffset="-186.2" stroke-width="14"></circle>
+<circle class="text-tertiary-container transition-all duration-700" cx="50" cy="50" fill="transparent" r="38" stroke="currentColor" stroke-dasharray="0 238.76" stroke-dashoffset="0" stroke-width="14" data-dashboard-status-segment="Dipinjam"></circle>
 <!-- Segment 3: Dalam Servis (8%) -> 8% = ~19.1 -->
-<circle class="text-secondary-fixed-dim transition-all duration-700" cx="50" cy="50" fill="transparent" r="38" stroke="currentColor" stroke-dasharray="19.1 238.76" stroke-dashoffset="-219.6" stroke-width="14"></circle>
+<circle class="text-secondary-fixed-dim transition-all duration-700" cx="50" cy="50" fill="transparent" r="38" stroke="currentColor" stroke-dasharray="0 238.76" stroke-dashoffset="0" stroke-width="14" data-dashboard-status-segment="Perbaikan"></circle>
+<circle class="text-error transition-all duration-700" cx="50" cy="50" fill="transparent" r="38" stroke="currentColor" stroke-dasharray="0 238.76" stroke-dashoffset="0" stroke-width="14" data-dashboard-status-segment="Afkir"></circle>
 </svg>
 <div class="absolute flex flex-col items-center justify-center text-center">
-<span class="font-headline-lg text-headline-lg font-bold text-on-surface leading-none">78%</span>
+<span class="font-headline-lg text-headline-lg font-bold text-on-surface leading-none" id="dashboard-standby-percent">--</span>
 <span class="font-label-compact text-label-compact text-outline">Standby</span>
 </div>
 </div>
@@ -285,21 +203,28 @@
 <span class="w-3 h-3 rounded bg-primary"></span>
 <span class="font-label-default text-label-default text-on-surface font-medium">Tersedia di Ruang</span>
 </div>
-<span class="font-code-mono text-code-mono font-bold text-on-surface">2.219 (78%)</span>
+<span class="font-code-mono text-code-mono font-bold text-on-surface" data-dashboard-status-count="Tersedia">--</span>
 </div>
 <div class="flex items-center justify-between sm:justify-start gap-space-md p-space-xs rounded-lg hover:bg-surface-container-low transition-colors">
 <div class="flex items-center gap-2">
 <span class="w-3 h-3 rounded bg-tertiary-container"></span>
 <span class="font-label-default text-label-default text-on-surface font-medium">Sedang Dipinjam</span>
 </div>
-<span class="font-code-mono text-code-mono font-bold text-on-surface">398 (14%)</span>
+<span class="font-code-mono text-code-mono font-bold text-on-surface" data-dashboard-status-count="Dipinjam">--</span>
 </div>
 <div class="flex items-center justify-between sm:justify-start gap-space-md p-space-xs rounded-lg hover:bg-surface-container-low transition-colors">
 <div class="flex items-center gap-2">
 <span class="w-3 h-3 rounded bg-secondary-fixed-dim"></span>
 <span class="font-label-default text-label-default text-on-surface font-medium">Dalam Servis/Lab</span>
 </div>
-<span class="font-code-mono text-code-mono font-bold text-on-surface">228 (8%)</span>
+<span class="font-code-mono text-code-mono font-bold text-on-surface" data-dashboard-status-count="Perbaikan">--</span>
+</div>
+<div class="flex items-center justify-between sm:justify-start gap-space-md p-space-xs rounded-lg hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded bg-error"></span>
+<span class="font-label-default text-label-default text-on-surface font-medium">Afkir</span>
+</div>
+<span class="font-code-mono text-code-mono font-bold text-on-surface" data-dashboard-status-count="Afkir">--</span>
 </div>
 </div>
 </div>
@@ -307,14 +232,14 @@
 <div class="bg-surface-container-low p-space-sm rounded-lg flex items-center justify-between">
 <div class="flex items-center gap-space-xs">
 <span class="material-symbols-outlined text-[18px] text-primary">verified_user</span>
-<span class="font-body-compact text-body-compact text-on-surface font-medium">Kapabilitas Audit Fisik: 94.2%</span>
+<span class="font-body-compact text-body-compact text-on-surface font-medium">Ringkasan status dari data inventaris</span>
 </div>
 <a class="font-label-compact text-label-compact text-primary hover:underline" data-path="peminjaman-sirkulasi" href="#">Sirkulasi Aset →</a>
 </div>
 </div>
 </div>
 <!-- Actionable Panels Grid (2 Cards Below) -->
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg" data-dashboard-live-panels hidden>
 <!-- Panel 1: Alert Jadwal Servis Mendatang -->
 <div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
 <div>
@@ -518,18 +443,6 @@
         });
       }
 
-      const syncTelemetry = document.getElementById('btn-sync-telemetry');
-      if (syncTelemetry) {
-        syncTelemetry.addEventListener('click', function() {
-          const icon = this.querySelector('.material-symbols-outlined');
-          if (icon) {
-            icon.classList.add('animate-spin');
-            setTimeout(() => {
-              icon.classList.remove('animate-spin');
-            }, 1000);
-          }
-        });
-      }
     })();
   </script>
-</div></main></div><script src="../assets/js/app.js?v=login-auth-20261010"></script></body></html>
+</div></main></div><script src="../assets/js/app.js?v=dashboard-live-data-20261218"></script></body></html>
